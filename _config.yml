@@ -1,0 +1,10 @@
+title: "Marci's Cybersecurity Journey"
+description: "Cybersecurity Labs, CTFs, and more to go..."
+theme: minima
+
+nav:
+  - Home: index.md
+  - Cybersecurity Labs: labs/index.md
+  - CTFs: ctf/index.md
+  - Resume: resume/marci_resume.pdf
+  - About: about.md
