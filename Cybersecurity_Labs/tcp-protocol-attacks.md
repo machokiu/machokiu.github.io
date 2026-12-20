@@ -9,10 +9,6 @@ permalink: /labs/tcp-protocol-attacks.html
 
 > **Scope:** This work was completed in an authorized, isolated SEED Labs educational environment as part of my cybersecurity coursework. It does not involve testing production systems.
 
-**Course:** CSS 578 — Ethical Penetration Testing (Assignment 4)  
-**Project type:** Hands-on security lab
-
-
 ## Overview
 
 I investigated how TCP connection management can be disrupted in a controlled network. My experiments covered SYN flooding, connection resets, session hijacking, and a lab-only reverse shell scenario. I also evaluated SYN cookies as a mitigation for connection backlog exhaustion.

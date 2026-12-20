@@ -9,10 +9,6 @@ permalink: /labs/cross-site-request-forgery.html
 
 > **Scope:** This work was completed in an authorized, isolated SEED Labs educational environment as part of my cybersecurity coursework. It does not involve testing production systems.
 
-**Course:** CSS 578 — Ethical Penetration Testing (Assignment 2)  
-**Project type:** Hands-on security lab
-
-
 ## Overview
 
 I studied cross-site request forgery in the SEED Labs version of the Elgg social network. The objective was to understand how an authenticated browser can be used to perform an action the user did not intend to authorize.

@@ -9,10 +9,6 @@ permalink: /labs/linux-firewall-implementation.html
 
 > **Scope:** This work was completed in an authorized, isolated SEED Labs educational environment as part of my cybersecurity coursework. It does not involve testing production systems.
 
-**Course:** CSS 537 — Network & System Security (Assignment 2)  
-**Project type:** Hands-on security lab
-
-
 ## Overview
 
 I explored Linux firewall implementation from kernel-level Netfilter hooks to user-space iptables policies. The lab connected packet flow, access control, network segmentation, and connection state with observable network behavior.

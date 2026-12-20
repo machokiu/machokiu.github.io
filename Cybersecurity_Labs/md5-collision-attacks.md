@@ -9,10 +9,6 @@ permalink: /labs/md5-collision-attacks.html
 
 > **Scope:** This work was completed in an authorized, isolated SEED Labs educational environment as part of my cybersecurity coursework. It does not involve testing production systems.
 
-**Course:** CSS 517 — Information Assurance & Cybersecurity (Lab 2)  
-**Project type:** Hands-on security lab
-
-
 ## Overview
 
 I explored MD5 collision attacks by generating different files with matching digests and examining the impact of collisions on file- and executable-integrity checks. The lab demonstrated why cryptographic hash selection matters when the content being verified may be controlled by an adversary.

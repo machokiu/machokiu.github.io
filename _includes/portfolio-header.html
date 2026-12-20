@@ -1,0 +1,15 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="Marci Ma — home">
+      <span class="brand-mark" aria-hidden="true">MM</span>
+      <span>Marci Ma<span class="brand-subtitle">Cybersecurity portfolio</span></span>
+    </a>
+    <nav aria-label="Primary navigation" class="site-nav">
+      {% assign navigation = 'Home|/,Labs|/labs/,CTFs|/ctf/,Resume|/resume/,About|/about/' | split: ',' %}
+      {% for item in navigation %}
+        {% assign parts = item | split: '|' %}
+        <a href="{{ parts[1] | relative_url }}"{% if page.url == parts[1] %} aria-current="page"{% endif %}>{{ parts[0] }}</a>
+      {% endfor %}
+    </nav>
+  </div>
+</header>

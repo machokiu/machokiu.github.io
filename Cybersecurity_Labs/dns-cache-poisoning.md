@@ -9,10 +9,6 @@ permalink: /labs/dns-cache-poisoning.html
 
 > **Scope:** This work was completed in an authorized, isolated SEED Labs educational environment as part of my cybersecurity coursework. It does not involve testing production systems.
 
-**Course:** CSS 537 — Network & System Security (Assignment 3)  
-**Project type:** Hands-on security lab
-
-
 ## Overview
 
 I investigated local DNS spoofing and cache poisoning using a controlled DNS resolver. The lab explored the difference between misleading a single client query and influencing information stored in the resolver's cache for subsequent requests.
