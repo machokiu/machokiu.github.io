@@ -1,0 +1,60 @@
+# macOS system files
+.DS_Store
+._*
+.AppleDouble
+
+# VS Code local settings
+.vscode/
+
+# GitHub tokens and credentials
+[Gg]it[Hh]ub [Tt]oken*
+github_token*
+.env
+.env.*
+credentials.json
+secrets.json
+secrets.yml
+secrets.yaml
+
+# Private keys and certificates containing private keys
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+id_rsa*
+id_ed25519*
+.ssh/
+
+# Private directories
+private/
+secrets/
+backups/
+
+# Original coursework and archives
+*.doc
+*.docx
+*.zip
+*.tar
+*.gz
+
+# Raw network captures and logs
+*.pcap
+*.pcapng
+*.log
+
+# Jekyll generated files
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+
+# Ruby and Bundler
+.bundle/
+vendor/bundle/
+
+# Python
+__pycache__/
+.venv/
+venv/
+*.pyc

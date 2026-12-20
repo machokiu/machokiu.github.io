@@ -1,10 +1,17 @@
 title: "Marci's Cybersecurity Journey"
-description: "Cybersecurity Labs, CTFs, and more to go..."
+description: "Exploring cybersecurity through hands-on labs, CTF challenges, projects, and continuous learning."
+
 theme: minima
 
-nav:
-  - Home: index.md
-  - Cybersecurity Labs: labs/index.md
-  - CTFs: ctf/index.md
-  - Resume: resume/marci_resume.pdf
-  - About: about.md
+url: "https://machokiu.github.io"
+baseurl: ""
+
+author: "Marci Ma"
+github_username: machokiu
+
+header_pages:
+  - index.md
+  - Cybersecurity_Labs/index.md
+  - CTF/index.md
+  - Resume/index.md
+  - about.md
