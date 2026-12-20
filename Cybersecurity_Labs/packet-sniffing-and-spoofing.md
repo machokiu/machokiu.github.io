@@ -9,10 +9,6 @@ permalink: /labs/packet-sniffing-and-spoofing.html
 
 > **Scope:** This work was completed in an authorized, isolated SEED Labs educational environment as part of my cybersecurity coursework. It does not involve testing production systems.
 
-**Course:** CSS 537 — Network & System Security (Assignment 1)  
-**Project type:** Hands-on security lab
-
-
 ## Overview
 
 I investigated how network packets can be captured, filtered, and forged within an isolated network. I used both Python and C to understand packet handling at different levels, with particular attention to the trust placed in packet headers and the risks of unencrypted communication.

@@ -32,10 +32,9 @@ incident management, and service availability.
 
 ## Education
 
+University of Washington Bothell
 - Master of Science in Cybersecurity Engineering
 - Bachelor of Science in Computer Science and Software Engineering
-
-University of Washington Bothell
 
 ## Certifications
 

@@ -51,10 +51,26 @@ _site/
 
 # Ruby and Bundler
 .bundle/
-vendor/bundle/
+vendor/
+node_modules/
 
 # Python
 __pycache__/
 .venv/
 venv/
 *.pyc
+
+# Temporary development files
+*.log
+*.bak
+*.rej
+*.orig
+
+# Ignore files that are not part of the portfolio
+/AGENTS.md
+/SECURITY-STANDARD.md
+/REVIEW-NOTES.md
+/START-HERE.md
+/patches/
+/*.patch
+/Marci-Portfolio-*.zip

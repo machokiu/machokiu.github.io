@@ -9,10 +9,6 @@ permalink: /labs/pki-and-mitm-attacks.html
 
 > **Scope:** This work was completed in an authorized, isolated SEED Labs educational environment as part of my cybersecurity coursework. It does not involve testing production systems.
 
-**Course:** CSS 517 — Information Assurance & Cybersecurity (Lab 3)  
-**Project type:** Hands-on security lab
-
-
 ## Overview
 
 I investigated Public Key Infrastructure (PKI) and how a browser establishes trust in an HTTPS server. I created a test certificate authority, configured a lab web server, and explored the effects of certificate validation and a simulated compromised certificate authority.

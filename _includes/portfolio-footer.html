@@ -1,0 +1,11 @@
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div><a class="footer-name" href="{{ '/' | relative_url }}">Marci Ma</a></div>
+    <nav class="social-links" aria-label="Social profiles">
+      <a href="https://github.com/{{ site.github_username | default: 'machokiu' | escape }}">GitHub</a>
+      {% if site.linkedin_url and site.linkedin_url != '' %}
+        <a href="{{ site.linkedin_url | escape }}">LinkedIn</a>
+      {% endif %}
+    </nav>
+  </div>
+</footer>
