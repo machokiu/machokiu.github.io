@@ -1,5 +1,6 @@
 ---
 layout: page
+order: 4
 title: "TCP Protocol Attacks and Session Hijacking"
 description: "Evaluating TCP connection availability, session integrity, and a SYN-cookie mitigation."
 categories: ["Network Security"]

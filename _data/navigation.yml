@@ -1,0 +1,10 @@
+- label: Home
+  url: /
+- label: Labs
+  url: /labs/
+- label: CTFs
+  url: /ctf/
+- label: Resume
+  url: /resume/
+- label: About
+  url: /about/
