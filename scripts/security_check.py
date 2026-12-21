@@ -28,13 +28,19 @@ SECRET_PATTERNS = (
     re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH |DSA |ENCRYPTED )?PRIVATE KEY-----"),
     re.compile(r"\b(?:AKIA|ASIA)[A-Z0-9]{16}\b"),
 )
-PRIVATE_SUFFIXES = {".key", ".pem", ".p12", ".pfx", ".keystore", ".doc", ".docx", ".zip", ".pcap", ".pcapng", ".log", ".sqlite", ".db"}
-PRIVATE_NAMES = {"github token", "credentials.json", "secrets.json", "secrets.yml", "secrets.yaml", "id_rsa", "id_ed25519", "gemfile", "gemfile.lock", "agents.md", "agents.html", "security-standard.md", "security-standard.html"}
+PRIVATE_SUFFIXES = {".rtf", ".patch", ".orig", ".rej", ".bak", ".key", ".pem", ".p12", ".pfx", ".keystore", ".doc", ".docx", ".zip", ".pcap", ".pcapng", ".log", ".sqlite", ".db"}
+PRIVATE_NAMES = {"readme.md", "review-notes.md", "start-here.md", "github token", "credentials.json", "secrets.json", "secrets.yml", "secrets.yaml", "id_rsa", "id_ed25519", "gemfile", "gemfile.lock", "agents.md", "agents.html", "security-standard.md", "security-standard.html"}
 PRIVATE_DIRS = {".git", ".ssh", ".bundle", "private", "secrets", "backups", "scripts", "vendor", ".github"}
 TEXT_SUFFIXES = {".html", ".htm", ".css", ".js", ".json", ".txt", ".xml", ".md", ".yml", ".yaml", ".svg"}
 BLOCKED_TAGS = {"script", "iframe", "frame", "frameset", "object", "embed", "applet", "form", "input", "textarea", "select", "base", "style", "svg", "math"}
 LOCAL_RESOURCE_FIELDS = {"src", "poster", "background"}
 EXPECTED_PAGES = {"index.html", "labs/index.html", "ctf/index.html", "resume/index.html", "about/index.html"}
+EXPECTED_PAGES.update(f"labs/{slug}.html" for slug in (
+    "packet-sniffing-and-spoofing", "linux-firewall-implementation",
+    "dns-cache-poisoning", "tcp-protocol-attacks", "cross-site-request-forgery",
+    "format-string-exploitation", "md5-collision-attacks", "pki-and-mitm-attacks",
+))
+
 
 
 def exact_exists(root, relative):

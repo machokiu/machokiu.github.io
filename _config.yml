@@ -7,8 +7,6 @@ url: "https://machokiu.github.io"
 baseurl: ""
 
 author: "Marci Ma"
-github_username: machokiu
-linkedin_url: "https://www.linkedin.com/in/marcima"
 
 header_pages:
   - index.md
@@ -16,3 +14,28 @@ header_pages:
   - CTF/index.md
   - Resume/index.md
   - about.md
+
+# Git ignores do not control which files Jekyll publishes.
+exclude:
+  - AGENTS.md
+  - SECURITY-STANDARD.md
+  - REVIEW-NOTES.md
+  - START-HERE.md
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - scripts/
+  - vendor/
+  - node_modules/
+  - private/
+  - backups/
+  - secrets/
+  - patches/
+  - "Github Token.rtf"
+  - "*.[rR][tT][fF]"
+  - "*.patch"
+  - "*.zip"
+  - "*.key"
+  - "*.pem"
+  - "*.log"
+  - "*.pcap*"
