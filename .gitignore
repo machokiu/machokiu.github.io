@@ -74,3 +74,4 @@ venv/
 /patches/
 /*.patch
 /Marci-Portfolio-*.zip
+*.[rR][tT][fF]

@@ -15,10 +15,7 @@ description: "Marci Ma's cybersecurity portfolio, with hands-on SEED Labs, CTF w
       <a class="button button-secondary" href="{{ '/resume/' | relative_url }}">View resume</a>
     </div>
     <div class="social-links hero-social">
-      <a href="https://github.com/{{ site.github_username | default: 'machokiu' | escape }}">GitHub <span aria-hidden="true">↗</span></a>
-      {% if site.linkedin_url and site.linkedin_url != '' %}
-        <a href="{{ site.linkedin_url | escape }}">LinkedIn <span aria-hidden="true">↗</span></a>
-      {% endif %}
+      {% include social-links.html arrows=true %}
     </div>
   </div>
   <aside class="focus-panel" aria-label="Professional focus">
