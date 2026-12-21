@@ -1,5 +1,6 @@
 ---
 layout: page
+order: 8
 title: "Public Key Infrastructure and MITM Attack Analysis"
 description: "Examining certificate trust, HTTPS configuration, and simulated impersonation under a compromised CA."
 categories: ["Cryptography"]

@@ -1,5 +1,6 @@
 ---
 layout: page
+order: 7
 title: "MD5 Hash Collision Attacks"
 description: "Demonstrating why identical MD5 digests do not establish that two files contain the same data."
 categories: ["Cryptography"]

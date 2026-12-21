@@ -8,12 +8,13 @@ baseurl: ""
 
 author: "Marci Ma"
 
-header_pages:
-  - index.md
-  - Cybersecurity_Labs/index.md
-  - CTF/index.md
-  - Resume/index.md
-  - about.md
+collections:
+  labs:
+    output: true
+
+# Keep report image URLs consistent with ordinary Markdown pages.
+relative_links:
+  collections: true
 
 # Git ignores do not control which files Jekyll publishes.
 exclude:
