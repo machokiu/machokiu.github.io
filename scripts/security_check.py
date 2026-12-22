@@ -34,7 +34,8 @@ PRIVATE_DIRS = {".git", ".ssh", ".bundle", "private", "secrets", "backups", "scr
 TEXT_SUFFIXES = {".html", ".htm", ".css", ".js", ".json", ".txt", ".xml", ".md", ".yml", ".yaml", ".svg"}
 BLOCKED_TAGS = {"script", "iframe", "frame", "frameset", "object", "embed", "applet", "form", "input", "textarea", "select", "base", "style", "svg", "math"}
 LOCAL_RESOURCE_FIELDS = {"src", "poster", "background"}
-EXPECTED_PAGES = {"index.html", "labs/index.html", "ctf/index.html", "resume/index.html", "about/index.html"}
+RESUME_URL = "/assets/documents/marci-ma-resume.pdf"
+EXPECTED_PAGES = {"index.html", "labs/index.html", "ctf/index.html", "about/index.html"}
 EXPECTED_PAGES.update(f"labs/{slug}.html" for slug in (
     "packet-sniffing-and-spoofing", "linux-firewall-implementation",
     "dns-cache-poisoning", "tcp-protocol-attacks", "cross-site-request-forgery",
@@ -113,6 +114,7 @@ class PageChecker(HTMLParser):
         self.path = path
         self.issues = []
         self.in_head = False
+        self.resume_downloads = 0
         self.csp_count = 0
         self.resource_seen = False
 
@@ -156,6 +158,8 @@ class PageChecker(HTMLParser):
         if tag == "a" and a.get("target", "").lower() == "_blank":
             if not {"noopener", "noreferrer"}.intersection(a.get("rel", "").lower().split()):
                 self.issue("new-tab link lacks noopener/noreferrer")
+        if tag == "a" and a.get("href") == RESUME_URL and "download" in a:
+            self.resume_downloads += 1
         if "href" in a:
             local_only = tag != "a"
             if local_only:
@@ -176,12 +180,16 @@ class PageChecker(HTMLParser):
     def finish(self):
         if self.csp_count != 1:
             self.issue("expected exactly one CSP meta tag")
+        if self.path.relative_to(self.root).as_posix() in EXPECTED_PAGES and self.resume_downloads != 1:
+            self.issue("expected exactly one resume PDF download")
         return self.issues
 
 
 def scan(root):
     findings = []
     pages = 0
+    if exact_exists(root, PurePosixPath("resume/index.html")):
+        findings.append(("resume/index.html", 0, "retired resume page present"))
     for expected in sorted(EXPECTED_PAGES):
         if not exact_exists(root, PurePosixPath(expected)):
             findings.append((expected, 0, "expected page missing"))

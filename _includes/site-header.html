@@ -1,12 +1,22 @@
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="{{ '/' | relative_url }}" aria-label="Marci Ma — home">
-      <span class="brand-mark" aria-hidden="true">MM</span>
-      <span>Marci Ma<span class="brand-subtitle">Cybersecurity portfolio</span></span>
+      <img src="{{ '/assets/images/branding/mm-logo.svg' | relative_url }}" width="48" height="48" alt="">
+      Marci Ma
     </a>
     <nav aria-label="Primary navigation" class="site-nav">
       {% for item in site.data.navigation %}
-        <a href="{{ item.url | relative_url | escape }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label | escape }}</a>
+        {% if item.download %}
+          {% assign pdf = site.static_files | where: "path", item.download | first %}
+          {% if pdf %}
+            <a class="button button-primary" href="{{ pdf.path | relative_url | escape }}" download aria-label="Download resume (PDF)">
+              {{ item.label | escape }}
+              <img src="{{ '/assets/images/icons/download.svg' | relative_url | escape }}" width="18" height="18" alt="">
+            </a>
+          {% endif %}
+        {% else %}
+          <a class="nav-link" href="{{ item.url | relative_url | escape }}"{% if page.url == item.url %} aria-current="page"{% elsif page.collection == 'labs' and item.url == '/labs/' %} aria-current="location"{% endif %}>{{ item.label | escape }}</a>
+        {% endif %}
       {% endfor %}
     </nav>
   </div>
