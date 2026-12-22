@@ -4,7 +4,7 @@
   url: /labs/
 - label: CTFs
   url: /ctf/
-- label: Resume
-  url: /resume/
 - label: About
   url: /about/
+- label: Resume
+  download: /assets/documents/marci-ma-resume.pdf

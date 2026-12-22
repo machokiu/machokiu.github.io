@@ -5,6 +5,7 @@ from pathlib import Path
 from security_check import EXPECTED_PAGES, REQUIRED_CSP, scan, url_problem
 
 CSP = "; ".join(f"{k} {v}" for k, v in REQUIRED_CSP.items())
+DOWNLOAD = '<a href="/assets/documents/marci-ma-resume.pdf" download>Resume</a>'
 DOC = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="' + CSP + '"><title>Page</title></head><body>{}</body></html>'
 
 
@@ -15,23 +16,35 @@ class SecurityCheckTests(unittest.TestCase):
         for rel in EXPECTED_PAGES:
             page = self.root / rel
             page.parent.mkdir(parents=True, exist_ok=True)
-            page.write_text(DOC.format('<a href="/">Home</a>'), encoding="utf-8")
-        (self.root / "Documents").mkdir(exist_ok=True)
-        (self.root / "Documents" / "marci-ma-resume.pdf").write_bytes(b"fixture only")
+            page.write_text(DOC.format(DOWNLOAD), encoding="utf-8")
+        pdf = self.root / "assets/documents/marci-ma-resume.pdf"
+        pdf.parent.mkdir(parents=True)
+        pdf.write_bytes(b"fixture only")
 
     def tearDown(self):
         self.temp.cleanup()
 
     def write(self, fragment):
-        (self.root / "index.html").write_text(DOC.format(fragment), encoding="utf-8")
+        (self.root / "index.html").write_text(DOC.format(DOWNLOAD + fragment), encoding="utf-8")
 
     def test_clean_site(self):
-        self.write('<a href="/Documents/marci-ma-resume.pdf" download>PDF</a>'
-                   '<a href="https://www.linkedin.com/in/marcima">LinkedIn</a>'
+        self.write('<a href="https://www.linkedin.com/in/marcima">LinkedIn</a>'
                    '<pre><code>&lt;script&gt;example&lt;/script&gt;</code></pre>')
         pages, findings = scan(self.root)
-        self.assertEqual(pages, 13)
+        self.assertEqual(pages, 12)
         self.assertEqual(findings, [])
+
+    def test_resume_download_required(self):
+        for links in ("", DOWNLOAD.replace(" download", ""), DOWNLOAD * 2):
+            (self.root / "about/index.html").write_text(DOC.format(links))
+            self.assertTrue(any("resume PDF download" in reason for _, _, reason in scan(self.root)[1]))
+
+    def test_retired_resume_route(self):
+        self.write('<a href="/resume/">Resume</a>')
+        self.assertTrue(any("local URL missing" in reason for _, _, reason in scan(self.root)[1]))
+        (self.root / "resume").mkdir()
+        (self.root / "resume/index.html").write_text(DOC.format(""))
+        self.assertIn(("resume/index.html", 0, "retired resume page present"), scan(self.root)[1])
 
     def test_missing_report(self):
         (self.root / "labs/dns-cache-poisoning.html").unlink()
@@ -45,7 +58,7 @@ class SecurityCheckTests(unittest.TestCase):
                           scan(self.root)[1])
 
     def test_wrong_directory_case(self):
-        self.write('<a href="/documents/marci-ma-resume.pdf">bad case</a>')
+        self.write('<a href="/assets/Documents/marci-ma-resume.pdf">bad case</a>')
         self.assertTrue(any("wrong case" in reason for _, _, reason in scan(self.root)[1]))
 
     def test_reject_active_html(self):
@@ -63,7 +76,7 @@ class SecurityCheckTests(unittest.TestCase):
         self.assertGreaterEqual(len(findings), 4)
 
     def test_missing_or_wrong_case_pdf(self):
-        self.write('<a href="/Documents/Missing.pdf">bad</a><a href="/Documents/MARCI-MA-RESUME.pdf">case</a>')
+        self.write('<a href="/assets/documents/Missing.pdf">bad</a><a href="/assets/documents/MARCI-MA-RESUME.pdf">case</a>')
         _, findings = scan(self.root)
         self.assertEqual(sum("wrong case" in x[2] for x in findings), 2)
 

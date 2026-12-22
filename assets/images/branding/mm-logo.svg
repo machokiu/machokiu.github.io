@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 64 64"
+     role="img"
+     aria-labelledby="logo-title">
+
+    <title id="logo-title">Marci Ma — MM Monogram</title>
+
+    <!-- Rounded yellow background -->
+    <rect
+        width="64"
+        height="64"
+        rx="13"
+        fill="#EDC85E"
+    />
+
+    <!-- Connected MM monogram -->
+    <path
+        d="M12 47 V17 L32 35 L52 17 V47
+           M19 47 V29 L32 41 L45 29 V47"
+        fill="none"
+        stroke="#29271F"
+        stroke-width="3.5"
+        stroke-linejoin="round"
+        stroke-linecap="round"
+    />
+
+</svg>

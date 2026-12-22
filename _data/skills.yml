@@ -1,0 +1,8 @@
+- title: Network Operations
+  skills: [Incident Response, Alert Triage, Infrastructure Monitoring, SolarWinds, PagerDuty, ServiceNow]
+- title: Penetration Testing
+  skills: [Nmap, Burp Suite, Metasploit, Nessus, Vulnerability Analysis, Web Security]
+- title: Network & System Security
+  skills: [Wireshark, Scapy, TCP/IP, Linux, Windows, Active Directory]
+- title: Scripting & Automation
+  skills: [Python, Bash, PowerShell, C++, Task Automation]
